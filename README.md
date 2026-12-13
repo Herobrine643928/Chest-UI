@@ -84,6 +84,20 @@ If your other enabled packs contain custom items and blocks, and you want type i
 1. Navigate to `BP/scripts/extensions/constants.js`
 2. Add the relevant item information into the `custom_content` constant at the top of the file!
 
+Only entries with `type: 'item'` are counted — blocks use negative IDs and do not shift vanilla item IDs. The count is applied as an offset to every item with a numeric ID >= 850 (Bedrock 1.26.x). **If icons still appear shifted**, some custom items from other packs may be hidden or creative-locked and cannot be listed in `constants.js`. In that case an admin can set the total custom-item count at runtime:
+
+```
+/scriptevent chestui:custom_item_offset <count>
+```
+
+Use `0` (or `auto`) to clear the override and return to the count from `constants.js`:
+
+```
+/scriptevent chestui:custom_item_offset 0
+```
+
+The value is stored in a world Dynamic Property (`chestui:custom_item_offset`) and persists across restarts. This command is registered automatically by `itemIdConfig.js`, so no changes to your entry script are needed. For finding the real runtime texture IDs in a specific world, see [`mcbe-texture-debug`](https://github.com/world-class-engineers/mcbe-texture-debug).
+
 ## Dynamic Sizing / Custom Number of Slots
 
 If you want custom chest slots sizes, you have to add controls to `"chest_panel"` in `chest_server_form.json` in the format like the ones that already exist. Then you have to edit `forms.js`, and add your condition and identifier to `sizes` map/array following the format using which how pre-defined sizes are added.

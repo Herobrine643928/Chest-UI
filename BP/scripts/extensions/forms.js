@@ -2,6 +2,7 @@ import { Container } from '@minecraft/server';
 import { ActionFormData } from '@minecraft/server-ui';
 import { custom_content, custom_content_keys, inventory_enabled, number_of_custom_items, CHEST_UI_SIZES } from './constants.js';
 import { typeIdToDataId, typeIdToID } from './typeIds.js';
+import { calculateFinalTextureID } from './itemIdConfig.js';
 
 class ChestFormData {
 	#titleText; #buttonArray;
@@ -56,7 +57,7 @@ class ChestFormData {
 		}
 		this.#buttonArray.splice(Math.max(0, Math.min(slot, this.slotCount - 1)), 1, [
 			buttonRawtext,
-			ID === undefined ? targetTexture : ((ID + (ID < 850 ? 0 : number_of_custom_items)) * 65536) + (enchanted ? 32768 : 0)
+			ID === undefined ? targetTexture : calculateFinalTextureID(ID, number_of_custom_items, enchanted)
 		]);
 		return this;
 	}
@@ -94,7 +95,7 @@ class ChestFormData {
 				}
 				this.#buttonArray.splice(Math.max(0, Math.min(slot, this.slotCount - 1)), 1, [
 					buttonRawtext,
-					ID === undefined ? targetTexture : ((ID + (ID < 850 ? 0 : number_of_custom_items)) * 65536) + (enchanted ? 32768 : 0)
+					ID === undefined ? targetTexture : calculateFinalTextureID(ID, number_of_custom_items, enchanted)
 				]);
 			}
 		}
@@ -127,7 +128,7 @@ class ChestFormData {
 			};
 			const loreText = item.getLore().join('\n');
 			if (loreText) buttonRawtext.rawtext.push({ text: loreText });
-			const finalID = ID === undefined ? targetTexture : ((ID + (ID < 850 ? 0 : number_of_custom_items)) * 65536);
+			const finalID = calculateFinalTextureID(ID, number_of_custom_items) ?? targetTexture;
 			form.button(buttonRawtext, finalID.toString());
 		}
 		return form.show(player);
@@ -180,7 +181,7 @@ class FurnaceFormData {
 		}
 		this.#buttonArray.splice(Math.max(0, Math.min(slot, this.slotCount - 1)), 1, [
 			buttonRawtext,
-			ID === undefined ? targetTexture : ((ID + (ID < 850 ? 0 : number_of_custom_items)) * 65536) + (enchanted ? 32768 : 0)
+			ID === undefined ? targetTexture : calculateFinalTextureID(ID, number_of_custom_items, enchanted)
 		]);
 		return this;
 	}
@@ -211,7 +212,7 @@ class FurnaceFormData {
 			};
 			const loreText = item.getLore().join('\n');
 			if (loreText) buttonRawtext.rawtext.push({ text: loreText });
-			const finalID = ID === undefined ? targetTexture : ((ID + (ID < 850 ? 0 : number_of_custom_items)) * 65536);
+			const finalID = calculateFinalTextureID(ID, number_of_custom_items) ?? targetTexture;
 			form.button(buttonRawtext, finalID.toString());
 		}
 		return form.show(player);
