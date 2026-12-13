@@ -79,6 +79,12 @@ Find a list of item/block type ids [here](https://github.com/Mojang/bedrock-samp
 
 See an in-game generated list of raw IDs [here](https://www.mediafire.com/file/53wlw5djaf3hd7m/ID_Testing.zip/file). Useful for updating the pack for new versions of Minecraft. Also can display custom item IDs! Note that the names are predicted based on the contained typeIds file and are not reflective of actual names. 
 
+## Bundled typeIds version
+
+The included `BP/scripts/extensions/typeIds.js` targets **Minecraft Bedrock 1.26.70**. Numeric IDs come from [`PrismarineJS/minecraft-data`](https://github.com/PrismarineJS/minecraft-data) (`bedrock/1.26.70/items.json`, MIT), cross-checked against [`NiclasOlofsson/MiNET`](https://github.com/NiclasOlofsson/MiNET) BDS registries; the aux/data-value map is retained from the community 26.50 table ([`AdemonG1tHub/Chest-UI@d2771a8`](https://github.com/AdemonG1tHub/Chest-UI)). If you run a different Bedrock version, swap in the matching `typeIds.js` — the file format is unchanged.
+
+> If adding custom items from other packs shifts item icons, list them in `constants.js` → `custom_content` (see *Custom Items and Blocks* above), or use an in-game ID tool such as [`mcbe-texture-debug`](https://github.com/world-class-engineers/mcbe-texture-debug) to find their real texture IDs.
+
 ## Custom Items and Blocks
 If your other enabled packs contain custom items and blocks, and you want type ids to work, list them as follows:
 1. Navigate to `BP/scripts/extensions/constants.js`
@@ -105,3 +111,5 @@ Original pack created by [LeGend077](https://github.com/LeGend077).
 Maintained by [Herobrine64](https://discord.com/users/330740982117302283) & [LeGend077](https://discord.com/users/695712100072292482).
 
 Pattern function created by [Aex66](https://github.com/Aex66).
+
+Thanks to [PrismarineJS](https://github.com/PrismarineJS/minecraft-data) and [NiclasOlofsson](https://github.com/NiclasOlofsson/MiNET) for open Bedrock registry data, to [AdemonG1tHub](https://github.com/AdemonG1tHub/Chest-UI) for the 26.50 aux map, and to [world-class-engineers](https://github.com/world-class-engineers/mcbe-texture-debug) for documenting runtime texture IDs.
